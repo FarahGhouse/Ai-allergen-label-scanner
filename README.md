@@ -119,10 +119,11 @@ Image 2 was labeled for Human_Review because the legibility was partial:
 
 **How to rerun:** Add your own Gemini API key to Colab Secrets as `GEMINI_API_KEY`, run the notebook top to bottom, and upload your own nonidentifying label photos when prompted. No key is stored in this repository.
 
-#Edge Case Test
+# Edge Case Test
+
 **Process:** After the prototype ran on four label photos, we asked Gemini to act as a red-team tester and suggest six edge cases (prompt and output are preserved in the notebook under "Edge Case Elicitation"). The suggestions were treated as candidate tests only, not as proof that a failure occurred.
 
-**Failure we addressed:** We chose to address Edge Case 5, cross contamination ambiguity because our own run matched this suggestion. On the baking powder label, milk was not listed as an ingredient, but it was stated that the baking powder was made in a facility that also processes milk. The system returned the status FOUND, the same status it gave Betty Crocker icing, where soy is listed as an ingredient. Only the message text told the two situations apart.
+**Failure we addressed:** We chose to address Edge Case 5, cross contamination ambiguity because our own run matched this suggestion. On the baking powder label, milk was not listed as an ingredient, but it was stated that the baking powder was made in a facility that also processes milk. The system returned the status FOUND, the same status it gave Betty Crocker icing, where soy is listed as an ingredient. Only the message text told the two situations apart. The six suggestions listed here come from our first run of the prompt. A later clean run returned a different set, and only the latest outputs are preserved in the notebook.
 
 **Who is harmed:** A shopper like Harold, who is buying for family members with a soy allergy and cannot read the label himself, would see one shared status for two different situations: "this is an ingredient" and "this might be cross-contaminated." Those call for different decisions, and one status hides the difference.
 
