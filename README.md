@@ -82,8 +82,7 @@ Inferred Judgements (what the AI does NOT do) - decide that a product is “safe
 
 The prompt tells the model to extract and not to judge. "Do not guess" and "not visible" limit invented ingredients, and "do not say safe" keeps the safety judgment out of the model.
 
- ## Schema
- ```python 
+ ## Schema 
 class LabelRecord(BaseModel): 
 product_name: str 
 ingredients_list: str 
